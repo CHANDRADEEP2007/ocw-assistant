@@ -31,7 +31,8 @@ FastAPI + Gradio app that provides an OpenAI-compatible chat endpoint on top of 
 ## Setup
 
 ```bash
-cd /Users/saichandradeep/deepseek-chat-app
+git clone https://github.com/CHANDRADEEP2007/ocw-assistant.git
+cd ocw-assistant
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
@@ -114,6 +115,6 @@ See `desktop/QUICKSTART.md` and `DESKTOP_STATUS.md`.
 ## Tests
 
 ```bash
-pip install -r requirements-dev.txt
-pytest -q
+pip install -r requirements.txt -r requirements-dev.txt
+python -m pytest -q
 ```

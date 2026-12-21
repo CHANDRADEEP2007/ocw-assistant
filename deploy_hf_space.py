@@ -28,6 +28,10 @@ def main() -> None:
         repo_id=args.repo_id,
         repo_type="space",
         folder_path=".",
+        allow_patterns=[
+            "README.md", "app.py", "requirements.txt", "api/*.py",
+            "ui/*.py", "static/*", "templates/*",
+        ],
         ignore_patterns=[
             ".env",
             ".venv/*",

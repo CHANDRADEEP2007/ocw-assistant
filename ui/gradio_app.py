@@ -599,7 +599,7 @@ def _chat_send(
 
 
 def create_gradio_app() -> gr.Blocks:
-    models = _fetch_models()
+    models = [os.getenv("DEFAULT_MODEL", "gpt-oss:20b")]
     first_session = uuid.uuid4().hex[:10]
 
     with gr.Blocks(title="OCW Workspace", theme=gr.themes.Soft(), css=MODERN_WORKSPACE_CSS) as demo:
@@ -677,7 +677,8 @@ def create_gradio_app() -> gr.Blocks:
 
                     with gr.Row():
                         model = gr.Dropdown(label=None, choices=models, value=models[0], scale=3)
-                        attach_hint = gr.Markdown("📎 Attach in sidebar Files panel", scale=2)
+                        with gr.Column(scale=2):
+                            gr.Markdown("📎 Attach in sidebar Files panel")
                         tools_toggle = gr.CheckboxGroup(label=None, choices=TOOL_OPTIONS, value=[], scale=4)
                         web_enabled = gr.Checkbox(label="🌐 Web", value=False, scale=1)
 
@@ -686,7 +687,8 @@ def create_gradio_app() -> gr.Blocks:
                         stop_btn = gr.Button("Stop", variant="stop", scale=1)
                         clear_btn = gr.Button("Clear", scale=1)
                         refresh_models_btn = gr.Button("Refresh Models", scale=1)
-                        gr.Markdown("`⌘/Ctrl + Enter` to send", scale=2)
+                        with gr.Column(scale=2):
+                            gr.Markdown("`⌘/Ctrl + Enter` to send")
 
                 with gr.Accordion("Advanced ▸", open=False, elem_classes=["ocw-drawer"]):
                     temperature = gr.Slider(label="Temperature", minimum=0.0, maximum=2.0, step=0.05, value=0.7)
@@ -762,6 +764,7 @@ def create_gradio_app() -> gr.Blocks:
             refreshed = _fetch_models()
             return gr.Dropdown(choices=refreshed, value=refreshed[0] if refreshed else None)
 
+        demo.load(_refresh_models_dropdown, outputs=[model])
         refresh_models_btn.click(_refresh_models_dropdown, outputs=[model])
 
         new_chat_btn.click(

@@ -30,4 +30,4 @@ if __name__ == "__main__":
     host = os.getenv("HOST", "0.0.0.0")
     default_port = "7860" if os.getenv("SPACE_ID") else "5001"
     port = int(os.getenv("PORT", default_port))
-    uvicorn.run("app:app", host=host, port=port, reload=False)
+    uvicorn.run(app, host=host, port=port, reload=False)
